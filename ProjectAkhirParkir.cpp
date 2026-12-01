@@ -1,11 +1,13 @@
 #include <iostream>
+#include <string>
 using namespace std;
 
 int main() {
     // Siapkan array dinamis
     int kapasitas = 2;                  // awalnya cuma muat 2 data dulu
     int jumlah = 0;                    // dan sekarang baru keisi 0 data
-    int* riwayat = new int[kapasitas];  // pointer yang nunjuk ke array di memori heap
+    int* riwayat = new int[kapasitas];
+    int *riwayatJenis = new int[kapasitas]; // pointer yang nunjuk ke array di memori heap
 
     char lagi;                          // buat nyimpan jawaban "ada kendaraan lain?"
      string nama;
@@ -79,17 +81,23 @@ int main() {
         // ----- Array penuh? -----
         if (jumlah == kapasitas) {
             int kapasitasBaru = kapasitas * 2;
-            int* baru = new int[kapasitasBaru];     // bikin array baru yang 2x lebih besar
+            int* baru = new int[kapasitasBaru];
+            int *baruJenis = new int[kapasitasBaru]; // bikin array baru yang 2x lebih besar
             for (int i = 0; i < jumlah; i++) {
-                baru[i] = riwayat[i];               // pindahin isi array lama ke yang baru
+                baru[i] = riwayat[i];
+                baruJenis[i] = riwayatJenis[i]; // pindahin isi array lama ke yang baru
             }
-            delete[] riwayat;                       // array lama dibuang
-            riwayat = baru;                        // sekarang pakai array yang baru
+            delete[] riwayat;
+            delete[] riwayatJenis;                 // array lama dibuang
+            riwayat = baru;
+            riwayatJenis = baruJenis;              // sekarang pakai array yang baru
             kapasitas = kapasitasBaru;
         }
 
         // Simpan riwayat
-        riwayat[jumlah++] = biaya;      // simpan di urutan ke-jumlah, lalu jumlah nambah 1
+        riwayat[jumlah] = biaya;
+        riwayatJenis[jumlah] = jenis;    // simpan di urutan ke-jumlah, lalu jumlah nambah 1
+        jumlah++;
 
         // Tampilkan biaya
         cout << "Biaya parkir: Rp " << biaya << endl;
@@ -101,14 +109,16 @@ int main() {
     // Tampilkan riwayat & total
     int total = 0;
     cout << "\n=== Riwayat Parkir ===" << endl;
-    for (int i = 0; i < jumlah; i++) {
-        cout << nama << " " << i + 1 << ": Rp " << riwayat[i] << endl;
-        total += riwayat[i];            // tambahin semua biaya ke total
+    for (int i = 0; i < jumlah; i++)
+    {
+        string label = (riwayatJenis[i] == 1) ? "Motor" : "Mobil";
+        cout << "Kendaraan " << i + 1 << " " << label << ": Rp " << riwayat[i] << endl;
+        total += riwayat[i];
     }
     cout << "Total: Rp " << total << endl;
-
     // Bebaskan memori
     delete[] riwayat;
+    delete[] riwayatJenis;
 
     return 0;
 }
