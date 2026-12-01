@@ -6,8 +6,9 @@ int main() {
     // Siapkan array dinamis
     int kapasitas = 2;                  // awalnya cuma muat 2 data dulu
     int jumlah = 0;                    // dan sekarang baru keisi 0 data
-    int* riwayat = new int[kapasitas];
-    int *riwayatJenis = new int[kapasitas]; // pointer yang nunjuk ke array di memori heap
+    int *riwayat = new int[kapasitas];       // pointer yang nunjuk ke array di memori heap
+    int *riwayatJenis = new int[kapasitas];
+    int *riwayatDurasi = new int[kapasitas]; 
 
     char lagi;                          // buat nyimpan jawaban "ada kendaraan lain?"
      string nama;
@@ -43,6 +44,12 @@ int main() {
         // Durasi = 0?
         if (durasi == 0) {
             durasi = 1; // minimal 1 jam
+        }
+
+        int durasiTotal = durasi;
+        if (selisihHari > 0)
+        {
+            durasiTotal = selisihHari * 24 + (jamKeluar - jamMasuk);
         }
 
         int biaya = 0;                  // biaya akhir buat kendaraan ini
@@ -82,25 +89,31 @@ int main() {
         if (jumlah == kapasitas) {
             int kapasitasBaru = kapasitas * 2;
             int* baru = new int[kapasitasBaru];
-            int *baruJenis = new int[kapasitasBaru]; // bikin array baru yang 2x lebih besar
+            int *baruJenis = new int[kapasitasBaru];
+            int *baruDurasi = new int[kapasitasBaru]; // bikin array baru yang 2x lebih besar
             for (int i = 0; i < jumlah; i++) {
                 baru[i] = riwayat[i];
-                baruJenis[i] = riwayatJenis[i]; // pindahin isi array lama ke yang baru
+                baruJenis[i] = riwayatJenis[i];
+                baruDurasi[i] = riwayatDurasi[i];
             }
             delete[] riwayat;
-            delete[] riwayatJenis;                 // array lama dibuang
+            delete[] riwayatJenis;
+            delete[] riwayatDurasi; // array lama dibuang
             riwayat = baru;
             riwayatJenis = baruJenis;              // sekarang pakai array yang baru
             kapasitas = kapasitasBaru;
+            riwayatDurasi = baruDurasi;
         }
 
         // Simpan riwayat
         riwayat[jumlah] = biaya;
-        riwayatJenis[jumlah] = jenis;    // simpan di urutan ke-jumlah, lalu jumlah nambah 1
+        riwayatJenis[jumlah] = jenis;
+        riwayatDurasi[jumlah] = durasiTotal; // simpan di urutan ke-jumlah, lalu jumlah nambah 1
         jumlah++;
 
         // Tampilkan biaya
         cout << "Biaya parkir: Rp " << biaya << endl;
+        cout << "Durasi Parkir : " << durasiTotal << " jam" << endl;
 
         cout << "Ada kendaraan lain? (y/n): ";
         cin >> lagi;
@@ -112,13 +125,15 @@ int main() {
     for (int i = 0; i < jumlah; i++)
     {
         string label = (riwayatJenis[i] == 1) ? "Motor" : "Mobil";
-        cout << "Kendaraan " << i + 1 << " " << label << ": Rp " << riwayat[i] << endl;
+        cout << "Kendaraan " << i + 1 << " " << label
+             << ": Rp " << riwayat[i]
+             << " durasi parkir " << riwayatDurasi[i] << " jam" << endl;
         total += riwayat[i];
     }
     cout << "Total: Rp " << total << endl;
     // Bebaskan memori
     delete[] riwayat;
     delete[] riwayatJenis;
-
+    delete[] riwayatDurasi;
     return 0;
 }
