@@ -8,15 +8,23 @@ int main() {
     int* riwayat = new int[kapasitas];  // pointer yang nunjuk ke array di memori heap
 
     char lagi;                          // buat nyimpan jawaban "ada kendaraan lain?"
-    
+     string nama;
     // ===== Looping utama: 1 putaran = 1 kendaraan =====
     do {
         // Input data
         int jenis, jamMasuk, jamKeluar, selisihHari;
         char karyawan;
+        
+        while (true) {
+            cout << "\nJenis kendaraan (1 = Motor, 2 = Mobil): ";
+            cin >> jenis;
 
-        cout << "\nJenis kendaraan (1 = Motor, 2 = Mobil): ";
-        cin >> jenis;
+            if (jenis == 1 || jenis == 2) {
+                break; // valid, keluar dari loop jenis dan lanjut ke pertanyaan berikutnya
+            }
+
+            cout << "Jenis kendaraan tidak valid! Masukkan 1 atau 2." << endl;
+        }
         cout << "Jam masuk (0-23): ";
         cin >> jamMasuk;
         cout << "Jam keluar (0-23): ";
@@ -26,6 +34,7 @@ int main() {
         cout << "Karyawan mall? (y/n): ";
         cin >> karyawan;
 
+       
         // Hitung durasi
         // +24 terus cari sisa baginya dngn 24 biar parkir yang lewat tengah malam tetap benar
         int durasi = (jamKeluar - jamMasuk + 24) % 24;
@@ -36,21 +45,24 @@ int main() {
         }
 
         int biaya = 0;                  // biaya akhir buat kendaraan ini
-        int maks = 0;                  // batas biaya paling mahal (diisi sesuai jenis kendaraan)
+        int maks = 0;     
+                    // batas biaya paling mahal (diisi sesuai jenis kendaraan)
 
         // ----- Karyawan mall? -----
         if (karyawan == 'y' || karyawan == 'Y') {
             biaya = 0;                  // karyawan mah gratis
-        } else {
+        } else if (karyawan == 'n' || karyawan == 'N') {
             // ----- Jenis kendaraan? -----
             if (jenis == 1) {
                 // Motor: jam pertama 3.000, tiap jam berikutnya nambah 2.000, mentok di 20.000
                 biaya = 3000 + (durasi - 1) * 2000;
                 maks = 20000;
-            } else {
+                nama = "Motor";
+            } else  {
                 // Mobil: jam pertama 5.000, tiap jam berikutnya nambah 3.000, mentok di 30.000
                 biaya = 5000 + (durasi - 1) * 3000;
                 maks = 30000;
+                nama = "Mobil";
             }
             // ----- Selisih hari > 0? -----
             if (selisihHari > 0) {
@@ -60,6 +72,9 @@ int main() {
             } else if (biaya > maks) {
                 biaya = maks;
             }
+        }else {
+            cout << "Data karyawan tidak valid!" << endl;
+            continue;                   // langsung ke putaran berikutnya
         }
 
         // ----- Array penuh? -----
@@ -88,7 +103,7 @@ int main() {
     int total = 0;
     cout << "\n=== Riwayat Parkir ===" << endl;
     for (int i = 0; i < jumlah; i++) {
-        cout << "Kendaraan " << i + 1 << ": Rp " << riwayat[i] << endl;
+        cout << nama << " " << i + 1 << ": Rp " << riwayat[i] << endl;
         total += riwayat[i];            // tambahin semua biaya ke total
     }
     cout << "Total: Rp " << total << endl;
