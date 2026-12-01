@@ -34,7 +34,6 @@ int main() {
         cout << "Karyawan mall? (y/n): ";
         cin >> karyawan;
 
-       
         // Hitung durasi
         // +24 terus cari sisa baginya dngn 24 biar parkir yang lewat tengah malam tetap benar
         int durasi = (jamKeluar - jamMasuk + 24) % 24;
